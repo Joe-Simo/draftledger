@@ -12,11 +12,14 @@ prototype). Data audit: `docs/data-notes.md`.
 
 ## Live demo
 
-Public site (GitHub Pages): https://joe-simo.github.io/draftledger/
+Public site (Vercel): https://draftledger.vercel.app/
 
-- Home: https://joe-simo.github.io/draftledger/
-- Series board: https://joe-simo.github.io/draftledger/board/
-- Methodology: https://joe-simo.github.io/draftledger/methodology/
+- Home: https://draftledger.vercel.app/
+- Series board: https://draftledger.vercel.app/board/
+- Methodology: https://draftledger.vercel.app/methodology/
+
+A GitHub Pages mirror built from commit 81f594a is also up at
+https://joe-simo.github.io/draftledger/. The Vercel site is the one kept current.
 
 Source: https://github.com/Joe-Simo/draftledger
 
@@ -26,7 +29,7 @@ DraftLedger uses only the official Cloud9 GRID starter data for this hackathon.
 The public build ships derived aggregates under `public/data/` (per-team pick,
 ban, and win counts, plus champion role frequencies). Those counts are what the
 demo needs to run. Raw GRID files, JSONL, Parquet, and the `.derived/` extract
-are not in the repository and are not in the Pages artifact.
+are not in the repository and are not in the deployed site.
 
 The app never calls the Riot API.
 
@@ -82,12 +85,23 @@ npm run build            # static export into out/
 - `docs/demo-script.md`: demo video script.
 - `docs/data-notes.md`: GRID data audit facts.
 
-## Deploy to GitHub Pages
+## Deploy to Vercel
 
-`.github/workflows/pages.yml` runs the checks and builds the static export with
+The live site is a static export (`output: "export"` in `next.config.ts`)
+served by Vercel at the root path, so no base path is needed. `.vercelignore`
+keeps local data extracts, QA exports and the submission packet out of the
+upload. From a linked checkout:
+
+```bash
+vercel deploy --prod
+```
+
+## GitHub Pages mirror
+
+`.github/workflows/pages.yml` builds the same export with
 `NEXT_PUBLIC_BASE_PATH` set to `/draftledger` (override with the repository
-variable `PAGES_BASE_PATH`, empty for a custom domain). The live site is
-https://joe-simo.github.io/draftledger/. Local build with the same base path:
+variable `PAGES_BASE_PATH`, empty for a custom domain). The mirror was last
+published from commit 81f594a. Local build with the same base path:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/draftledger npm run build

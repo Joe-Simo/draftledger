@@ -1,0 +1,17 @@
+# Keep local-only and licensed material out of Vercel uploads
+.derived/
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+.server.log
+submission/
+qa/
+jetbrains/junie/
+.idea/workspace.xml
+node_modules/
+.next/
+out/
+.env*

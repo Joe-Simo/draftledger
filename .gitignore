@@ -62,3 +62,6 @@ qa/*.tsv
 # Local Junie session notes and screenshots; committed QA shots of the app stay tracked
 jetbrains/junie/
 qa/junie-*.png
+
+# Local submission packet (proof screenshots, video, form copy); backed up privately, not part of the app
+submission/
